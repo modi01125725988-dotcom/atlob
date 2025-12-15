@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اطلب يا فندم - موقع الطلبات الأول</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛒</text></svg>">
+</head>
+<body>
+    <!-- Loader -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <i class="fas fa-shopping-cart fa-3x"></i>
+            <h2>اطلب يا فندم</h2>
+            <div class="loader-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shopping-cart"></i>
+                <h1>اطلب يا فندم</h1>
+            </div>
+            <nav class="nav" id="mainNav">
+                <a href="#home" class="nav-link active">الرئيسية</a>
+                <a href="#order" class="nav-link">طلب جديد</a>
+                <a href="#my-orders" class="nav-link">طلباتي</a>
+                <a href="#comments" class="nav-link">التعليقات</a>
+                <a href="#stats" class="nav-link">الإحصائيات</a>
+                <a href="#contact" class="nav-link">تواصل معنا</a>
+                <button class="admin-btn" onclick="openAdminPanel()">
+                    <i class="fas fa-cog"></i> لوحة الإدارة
+                </button>
+            </nav>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="animate-text">مرحباً بك في موقع اطلب يا فندم</h2>
+                <p class="animate-text-delay">خدمة توصيل سريعة وموثوقة - اطلب الآن واستمتع بأفضل الخدمات</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <i class="fas fa-users"></i>
+                        <h3 id="heroCustomers">0</h3>
+                        <p>عميل راضٍ</p>
+                    </div>
+                    <div class="hero-stat">
+                        <i class="fas fa-box"></i>
+                        <h3 id="heroOrders">0</h3>
+                        <p>طلب مكتمل</p>
+                    </div>
+                    <div class="hero-stat">
+                        <i class="fas fa-star"></i>
+                        <h3 id="heroRating">5.0</h3>
+                        <p>تقييم العملاء</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-large pulse" onclick="scrollToSection('order')">
+                    <i class="fas fa-rocket"></i> ابدأ الطلب الآن
+                </button>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-truck-fast hero-icon"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features-section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-gem"></i> لماذا تختار اطلب يا فندم؟</h2>
+                <p>نقدم أفضل الخدمات لراحتك</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>توصيل سريع</h3>
+                    <p>نضمن لك توصيل طلبك في أسرع وقت ممكن</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3>أمان وموثوقية</h3>
+                    <p>بياناتك محمية بأعلى معايير الأمان</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>دعم 24/7</h3>
+                    <p>فريقنا متواجد دائماً لخدمتك</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>أسعار تنافسية</h3>
+                    <p>أفضل الأسعار مع جودة عالية</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-screen"></i>
+                    </div>
+                    <h3>سهولة الاستخدام</h3>
+                    <p>واجهة بسيطة وسهلة للجميع</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>رضا العملاء</h3>
+                    <p>نهتم بك ونسعى لإرضائك دائماً</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="order" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-clipboard-user"></i> تسجيل طلب جديد</h2>
+                <p>املأ البيانات التالية لإتمام طلبك</p>
+            </div>
+            
+            <div class="card form-card">
+                <div class="form-progress">
+                    <div class="progress-step active" data-step="1">
+                        <i class="fas fa-user"></i>
+                        <span>البيانات الشخصية</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="2">
+                        <i class="fas fa-box"></i>
+                        <span>تفاصيل الطلب</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="3">
+                        <i class="fas fa-check-circle"></i>
+                        <span>المراجعة</span>
+                    </div>
+                </div>
+
+                <form id="customerForm">
+                    <!-- Step 1: Personal Info -->
+                    <div class="form-step active" data-step="1">
+                        <h3 class="step-title"><i class="fas fa-user-circle"></i> البيانات الشخصية</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> الاسم الكامل *</label>
+                                <input type="text" id="customerName" required placeholder="أدخل اسمك الكامل">
+                                <small class="form-hint">الاسم كاملاً كما في البطاقة</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-phone"></i> رقم الهاتف الأساسي *</label>
+                                <input type="tel" id="primaryPhone" required placeholder="01xxxxxxxxx" pattern="[0-9]{11}">
+                                <small class="form-hint">أدخل 11 رقم</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-phone-square"></i> رقم هاتف احتياطي</label>
+                                <input type="tel" id="secondaryPhone" placeholder="01xxxxxxxxx (اختياري)" pattern="[0-9]{11}">
+                                <small class="form-hint">اختياري - للتواصل عند الحاجة</small>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label><i class="fas fa-map-marker-alt"></i> العنوان التفصيلي *</label>
+                                <textarea id="address" required placeholder="المحافظة - المدينة - الحي - الشارع - رقم المبنى - أي معلومات إضافية" rows="3"></textarea>
+                                <small class="form-hint">كلما كان العنوان تفصيلياً، كلما كان التوصيل أسرع</small>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label><i class="fas fa-map-location-dot"></i> رابط الموقع على الخريطة</label>
+                                <input type="url" id="locationLink" placeholder="الصق رابط Google Maps هنا">
+                                <div class="map-actions">
+                                    <button type="button" class="btn btn-secondary" onclick="openGoogleMaps()">
+                                        <i class="fas fa-map"></i> فتح خرائط جوجل
+                                    </button>
+                                    <button type="button" class="btn btn-secondary" onclick="getCurrentLocation()">
+                                        <i class="fas fa-location-crosshairs"></i> موقعي الحالي
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-actions">
+                            <button type="button" class="btn btn-primary" onclick="nextStep(2)">
+                                التالي <i class="fas fa-arrow-left"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Order Details -->
+                    <div class="form-step" data-step="2">
+                        <h3 class="step-title"><i class="fas fa-shopping-bag"></i> تفاصيل الطلب</h3>
+                        <div class="form-group">
+                            <label><i class="fas fa-list"></i> وصف الطلب بالتفصيل *</label>
+                            <textarea id="orderDetails" required placeholder="اكتب تفاصيل طلبك بدقة:&#10;- نوع المنتج&#10;- الكمية&#10;- اللون أو المقاس (إن وجد)&#10;- أي ملاحظات إضافية" rows="6"></textarea>
+                            <small class="form-hint">كن دقيقاً في الوصف لتجنب أي خطأ</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-dollar-sign"></i> القيمة التقريبية للطلب (اختياري)</label>
+                            <input type="number" id="orderValue" placeholder="اكتب القيمة بالجنيه" min="0" step="0.01">
+                            <small class="form-hint">لتسهيل عملية الدفع</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-credit-card"></i> طريقة الدفع *</label>
+                            <select id="paymentMethod" required>
+                                <option value="">اختر طريقة الدفع</option>
+                                <option value="فودافون كاش">💳 فودافون كاش</option>
+                                <option value="الدفع عند الاستلام">💵 الدفع عند الاستلام</option>
+                                <option value="تحويل بنكي">🏦 تحويل بنكي</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-clock"></i> الوقت المفضل للتوصيل</label>
+                            <select id="deliveryTime">
+                                <option value="في أقرب وقت">⚡ في أقرب وقت</option>
+                                <option value="صباحاً (9 ص - 12 م)">🌅 صباحاً (9 ص - 12 م)</option>
+                                <option value="ظهراً (12 م - 3 م)">☀️ ظهراً (12 م - 3 م)</option>
+                                <option value="عصراً (3 م - 6 م)">🌤️ عصراً (3 م - 6 م)</option>
+                                <option value="مساءً (6 م - 9 م)">🌙 مساءً (6 م - 9 م)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label><i class="fas fa-comment"></i> ملاحظات إضافية</label>
+                            <textarea id="additionalNotes" placeholder="أي ملاحظات أو طلبات خاصة..." rows="3"></textarea>
+                        </div>
+
+                        <div class="step-actions">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(1)">
+                                <i class="fas fa-arrow-right"></i> السابق
+                            </button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep(3)">
+                                التالي <i class="fas fa-arrow-left"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Review -->
+                    <div class="form-step" data-step="3">
+                        <h3 class="step-title"><i class="fas fa-clipboard-check"></i> مراجعة البيانات</h3>
+                        <div class="review-section">
+                            <div class="review-card">
+                                <h4><i class="fas fa-user-check"></i> البيانات الشخصية</h4>
+                                <div id="reviewPersonal" class="review-content"></div>
+                            </div>
+                            <div class="review-card">
+                                <h4><i class="fas fa-box-open"></i> تفاصيل الطلب</h4>
+                                <div id="reviewOrder" class="review-content"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="terms-agreement">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="agreeTerms" required>
+                                <span>أوافق على <a href="#" onclick="showTerms(); return false;">الشروط والأحكام</a></span>
+                            </label>
+                        </div>
+
+                        <div class="step-actions">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(2)">
+                                <i class="fas fa-arrow-right"></i> السابق
+                            </button>
+                            <button type="submit" class="btn btn-success btn-large">
+                                <i class="fas fa-paper-plane"></i> إرسال الطلب
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Orders Section -->
+    <section id="my-orders" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-history"></i> طلباتي السابقة</h2>
+                <p>تتبع طلباتك وحالتها</p>
+            </div>
+            
+            <div class="card">
+                <div class="search-box">
+                    <input type="tel" id="searchPhone" placeholder="ابحث برقم الهاتف..." pattern="[0-9]{11}">
+                    <button class="btn btn-primary" onclick="searchOrders()">
+                        <i class="fas fa-search"></i> بحث
+                    </button>
+                    <button class="btn btn-secondary" onclick="showAllOrders()">
+                        <i class="fas fa-list"></i> عرض الكل
+                    </button>
+                </div>
+                
+                <div class="filter-tabs">
+                    <button class="tab-btn active" onclick="filterOrdersView('all')">
+                        <i class="fas fa-border-all"></i> الكل
+                    </button>
+                    <button class="tab-btn" onclick="filterOrdersView('جديد')">
+                        <i class="fas fa-clock"></i> جديد
+                    </button>
+                    <button class="tab-btn" onclick="filterOrdersView('قيد التنفيذ')">
+                        <i class="fas fa-spinner"></i> قيد التنفيذ
+                    </button>
+                    <button class="tab-btn" onclick="filterOrdersView('مكتمل')">
+                        <i class="fas fa-check-circle"></i> مكتمل
+                    </button>
+                </div>
+
+                <div id="ordersContainer" class="orders-container">
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>لا توجد طلبات حالياً</p>
+                        <button class="btn btn-primary" onclick="scrollToSection('order')">
+                            <i class="fas fa-plus"></i> إضافة طلب جديد
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="stats" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-line"></i> الإحصائيات</h2>
+                <p>نظرة عامة على الطلبات</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-box stat-primary">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3 id="statTotalOrders">0</h3>
+                    <p>إجمالي الطلبات</p>
+                </div>
+                <div class="stat-box stat-warning">
+                    <i class="fas fa-hourglass-half"></i>
+                    <h3 id="statPendingOrders">0</h3>
+                    <p>طلبات جديدة</p>
+                </div>
+                <div class="stat-box stat-info">
+                    <i class="fas fa-sync"></i>
+                    <h3 id="statInProgressOrders">0</h3>
+                    <p>قيد التنفيذ</p>
+                </div>
+                <div class="stat-box stat-success">
+                    <i class="fas fa-check-double"></i>
+                    <h3 id="statCompletedOrders">0</h3>
+                    <p>طلبات مكتملة</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-calendar-week"></i> إحصائيات هذا الأسبوع</h3>
+                <div class="weekly-chart">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comments Section -->
+    <section id="comments" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-comments"></i> آراء وتقييمات العملاء</h2>
+                <p>شاركنا رأيك وتجربتك معنا</p>
+            </div>
+            
+            <div class="card">
+                <form id="commentForm" class="comment-form">
+                    <h3><i class="fas fa-pen-to-square"></i> اكتب تعليقك</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> الاسم</label>
+                            <input type="text" id="commentName" required placeholder="اسمك">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-star"></i> التقييم</label>
+                            <div class="rating-input">
+                                <input type="radio" name="rating" id="star5" value="5">
+                                <label for="star5">⭐</label>
+                                <input type="radio" name="rating" id="star4" value="4">
+                                <label for="star4">⭐</label>
+                                <input type="radio" name="rating" id="star3" value="3">
+                                <label for="star3">⭐</label>
+                                <input type="radio" name="rating" id="star2" value="2">
+                                <label for="star2">⭐</label>
+                                <input type="radio" name="rating" id="star1" value="1">
+                                <label for="star1">⭐</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-message"></i> التعليق</label>
+                        <textarea id="commentText" required placeholder="شاركنا رأيك وتجربتك مع خدماتنا..." rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> إرسال التعليق
+                    </button>
+                </form>
+                
+                <div class="divider"></div>
+                
+                <h3><i class="fas fa-comments-dollar"></i> آراء العملاء</h3>
+                <div id="commentsContainer" class="comments-container">
+                    <div class="empty-state">
+                        <i class="fas fa-comment-slash"></i>
+                        <p>كن أول من يضيف تعليق</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-phone-volume"></i> تواصل معنا</h2>
+                <p>نسعد بخدمتك وتواصلك معنا في أي وقت</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-card card-gradient-1">
+                    <div class="contact-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>المدير التنفيذي</h3>
+                    <h4>الباشمهندس يوسف سامي</h4>
+                    <div class="contact-details">
+                        <a href="tel:+201102130543" class="contact-link">
+                            <i class="fas fa-phone"></i> 01102130543
+                        </a>
+                        <a href="https://www.facebook.com/share/1AR2jZ9vBY/" target="_blank" class="contact-link">
+                            <i class="fab fa-facebook"></i> صفحة الفيسبوك
+                        </a>
+                        <div class="vodafone-badge">
+                            <i class="fas fa-mobile-screen-button"></i>
+                            <span>يدعم فودافون كاش</span>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/201102130543" target="_blank" class="btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> تواصل واتساب
+                    </a>
+                </div>
+                
+                <div class="contact-card card-gradient-2">
+                    <div class="contact-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>مصمم الموقع</h3>
+                    <h4>الباشمهندس محمود هلال</h4>
+                    <div class="contact-details">
+                        <a href="tel:+201125725988" class="contact-link">
+                            <i class="fas fa-phone"></i> 01125725988
+                        </a>
+                        <a href="https://www.facebook.com/share/1ATWau2SmW/" target="_blank" class="contact-link">
+                            <i class="fab fa-facebook"></i> صفحة الفيسبوك
+                        </a>
+                        <div class="vodafone-badge">
+                            <i class="fas fa-mobile-screen-button"></i>
+                            <span>يدعم فودافون كاش</span>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/201125725988" target="_blank" class="btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> تواصل واتساب
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Contact Form -->
+            <div class="card">
+                <h3><i class="fas fa-envelope"></i> راسلنا مباشرة</h3>
+                <form id="quickContactForm" class="quick-contact-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <input type="text" placeholder="اسمك" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="رقم الهاتف" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="رسالتك..." rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> إرسال الرسالة
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>اطلب يا فندم</h3>
+                    </div>
+                    <p class="footer-desc">منصة طلبات موثوقة وسريعة تسعى لخدمتك بأفضل جودة</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1AR2jZ9vBY/" target="_blank">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://wa.me/201102130543" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="tel:+201102130543">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#order">طلب جديد</a></li>
+                        <li><a href="#my-orders">طلباتي</a></li>
+                        <li><a href="#comments">التعليقات</a></li>
+                        <li><a href="#contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>معلومات الاتصال</h4>
+                    <ul class="footer-info">
+                        <li>
+                            <i class="fas fa-crown"></i>
+                            <span>المدير التنفيذي: يوسف سامي</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>01102130543</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-laptop-code"></i>
+                            <span>المصمم: محمود هلال</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>01125725988</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>طرق الدفع</h4>
+                    <div class="payment-methods">
+                        <div class="payment-badge">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>فودافون كاش</span>
+                        </div>
+                        <div class="payment-badge">
+                            <i class="fas fa-money-bill"></i>
+                            <span>الدفع عند الاستلام</span>
+                        </div>
+                        <div class="payment-badge">
+                            <i class="fas fa-university"></i>
+                            <span>تحويل بنكي</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 اطلب يا فندم - جميع الحقوق محفوظة</p>
+                <p class="footer-credits">
+                    تطوير وتصميم: 
+                    <a href="https://www.facebook.com/share/1ATWau2SmW/" target="_blank">الباشمهندس محمود هلال</a>
+                    | إدارة: 
+                    <a href="https://www.facebook.com/share/1AR2jZ9vBY/" target="_blank">الباشمهندس يوسف سامي</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" class="scroll-top-btn" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Admin Panel Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content admin-panel">
+            <div class="modal-header">
+                <h2><i class="fas fa-shield-halved"></i> لوحة التحكم الإدارية</h2>
+                <button class="close-btn" onclick="closeAdminPanel()">&times;</button>
+            </div>
+            
+            <div class="admin-stats">
+                <div class="stat-card stat-new">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h3 id="newOrdersCount">0</h3>
+                        <p>طلبات جديدة</p>
+                    </div>
+                </div>
+                <div class="stat-card stat-progress">
+                    <i class="fas fa-spinner"></i>
+                    <div>
+                        <h3 id="inProgressCount">0</h3>
+                        <p>قيد التنفيذ</p>
+                    </div>
+                </div>
+                <div class="stat-card stat-completed">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h3 id="completedCount">0</h3>
+                        <p>مكتملة</p>
+                    </div>
+                </div>
+                <div class="stat-card stat-total">
+                    <i class="fas fa-list"></i>
+                    <div>
+                        <h3 id="totalOrdersCount">0</h3>
+                        <p>إجمالي الطلبات</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="admin-actions">
+                <button class="btn btn-success" onclick="exportToExcel()">
+                    <i class="fas fa-file-excel"></i> تصدير Excel
+                </button>
+                <button class="btn btn-info" onclick="printOrders()">
+                    <i class="fas fa-print"></i> طباعة
+                </button>
+                <button class="btn btn-warning" onclick="clearCompletedOrders()">
+                    <i class="fas fa-trash-can"></i> حذف المكتملة
+                </button>
+                <button class="btn btn-danger" onclick="clearDailyOrders()">
+                    <i class="fas fa-calendar-xmark"></i> حذف سجل اليوم
+                </button>
+                <button class="btn btn-secondary" onclick="backupData()">
+                    <i class="fas fa-download"></i> نسخ احتياطي
+                </button>
+            </div>
+            
+            <div class="admin-filters">
+                <button class="filter-btn active" onclick="filterOrders('all')">
+                    <i class="fas fa-border-all"></i> الكل
+                </button>
+                <button class="filter-btn" onclick="filterOrders('جديد')">
+                    <i class="fas fa-clock"></i> جديد
+                </button>
+                <button class="filter-btn" onclick="filterOrders('قيد التنفيذ')">
+                    <i class="fas fa-spinner"></i> قيد التنفيذ
+                </button>
+                <button class="filter-btn" onclick="filterOrders('مكتمل')">
+                    <i class="fas fa-check-circle"></i> مكتمل
+                </button>
+            </div>
+            
+            <div class="admin-search">
+                <input type="text" id="adminSearch" placeholder="ابحث في الطلبات..." oninput="searchAdminOrders()">
+                <i class="fas fa-search"></i>
+            </div>
+
+            <div id="adminOrdersContainer" class="admin-orders-container"></div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>تم إرسال طلبك بنجاح!</h2>
+            <p>سيتم التواصل معك قريباً</p>
+            <button class="btn btn-primary" onclick="closeSuccessModal()">حسناً</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
